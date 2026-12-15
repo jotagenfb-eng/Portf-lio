@@ -649,7 +649,7 @@ function detail(p) {
   const stl = STILLS[p.id] ? `<div class="stills">${STILLS[p.id].map(n => `<img loading="lazy" src="media/st/${p.id}-${n}.jpg" alt="">`).join('')}</div>` : '';
   const credH = `<div class="cred">${cr(/\d/.test(p.d || '') ? u('date') : u('credit'), esc(p.d || ''))}${cr(u('ctx'), esc(ctx))}${cr(u('orig'), p.o && p.o !== p.t ? esc(p.o) : '')}${parts ? cr(u('parts'), parts) : ''}${cr(u('role'), esc(p.r || ''))}${cr(u('credits'), esc(p.c || ''))}${cr(u('links'), more)}</div>`;
   if (TCARD[p.id]) {
-    $('detail').innerHTML = `<div class="fwrap" style="--ar:${p.ar};--arn:${arn(p.ar)}">${media}<div class="fcard"><img class="tcard" src="img/tc-${p.id}.png" width="${TCD[p.id][0]}" height="${TCD[p.id][1]}" style="--tar:${TCD[p.id][0]}/${TCD[p.id][1]}" alt="${esc(p.t)}"><h1 class="vh">${esc(p.t)}</h1></div><div class="fsyn"><div class="ds">${esc(sub)}</div><div class="syn">${p.x.map(t => `<p>${esc(t)}</p>`).join('')}</div></div>${credH}</div>${stl}`;
+    $('detail').innerHTML = `<div class="fwrap" style="--ar:${p.ar};--arn:${arn(p.ar)}">${media}<div class="fcard"><img class="tcard" src="img/tc-${p.id}.png?v=2612152057" width="${TCD[p.id][0]}" height="${TCD[p.id][1]}" style="--tar:${TCD[p.id][0]}/${TCD[p.id][1]}" alt="${esc(p.t)}"><h1 class="vh">${esc(p.t)}</h1></div><div class="fsyn"><div class="ds">${esc(sub)}</div><div class="syn">${p.x.map(t => `<p>${esc(t)}</p>`).join('')}</div></div>${credH}</div>${stl}`;
   } else
   $('detail').innerHTML = `<div class="dwrap">${media}<div class="dinfo">${PSIUW.includes(p.id) ? `<div class="psiu dpsiu"><span>${u('agency')}</span><img src="img/ic/psiu-logo.png" alt="PSIU"></div>` : ''}
     <h1 class="dt">${esc(p.t)}</h1><div class="ds">${esc(sub)}</div>
