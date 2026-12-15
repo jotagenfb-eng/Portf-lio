@@ -93,7 +93,7 @@ body.tagon #tag{opacity:1}
 body.v45 .mid.r{left:calc(50% + min(14vw,24.8svh) - min(5vw,8svh))}
 .mid.r .big:last-child{text-transform:none}
 .mid.l .big{text-transform:uppercase}
-#hr.tw{mix-blend-mode:normal}#hr.tw{left:calc(50% + min(20vw,32svh * 1.7778) + 28px)}body.v45 #hr.tw{left:calc(50% + min(14vw,24.8svh) + 28px)}body.vclip #hr.tw{left:calc(50% + min(9.5vw,30svh * .5625) + 28px)}#hs:empty{display:none}.hw{display:block;height:clamp(46px,5.4vw,92px);width:auto;max-width:min(36vw,460px);object-fit:contain;object-position:left bottom}
+#hr.tw{mix-blend-mode:normal}#hr.tw{left:calc(50% + min(20vw,32svh * 1.7778) + 28px)}body.v45 #hr.tw{left:calc(50% + min(14vw,24.8svh) + 28px)}body.vclip #hr.tw{left:calc(50% + min(9.5vw,30svh * .5625) + 28px)}#hs:empty{display:none}.hw{display:block;height:auto;width:min(var(--hr) * clamp(76px,9vw,170px),30vw - 60px)}body.v45 .hw{width:min(var(--hr) * clamp(76px,9vw,170px),36vw - 60px)}
 
 /* TRABALHOS: créditos de filme. rótulo em mono alinhado à direita, título grande ao lado */
 #work{padding:24svh var(--m) 22svh}
@@ -158,7 +158,7 @@ body.v45 .mid.r{left:calc(50% + min(14vw,24.8svh) - min(5vw,8svh))}
  .photo{width:84px}
 }@media (max-width:760px) and (orientation:portrait){
  .screen{width:calc(100vw - 32px)}.screen.vert{width:min(44vw,34svh * .5625 * 1.78)}.screen.v45{width:min(60vw,46svh * .8)}
- .hw{height:auto;max-height:64px;max-width:min(62vw,280px)}body.v45 .mid.r,body.vclip .mid.r,#hr.tw,body.v45 #hr.tw,body.vclip #hr.tw{left:var(--m)}.mid{top:auto;transform:none}.mid.l{top:16svh}.mid.r{left:var(--m);bottom:14svh;top:auto}
+ .hw,body.v45 .hw{width:min(var(--hr) * 80px,100vw - 2 * var(--m))}#hr.tw{bottom:11svh}body.v45 .mid.r,body.vclip .mid.r,#hr.tw,body.v45 #hr.tw,body.vclip #hr.tw{left:var(--m)}.mid{top:auto;transform:none}.mid.l{top:16svh}.mid.r{left:var(--m);bottom:14svh;top:auto}
 }
 @media (pointer:coarse) and (max-height:560px) and (min-width:761px){body,.mono{font-size:12px}.band.t a,.band.t button,#snd{position:relative}.band.t a::after,.band.t button::after{content:'';position:absolute;inset:-14px -7px}.band.t .flag::after{inset:-14px -8px}#snd::after{content:'';position:absolute;inset:-15px -12px}.psiu span{font-size:10.5px}.yr{font-size:11px!important}.ytc span{font-size:11px}}
 @media (max-width:360px){#about .blk,.sheet .blk{grid-template-columns:80px minmax(0,1fr);column-gap:10px}.sheet .v{font-size:14px}.photo{width:80px}.band nav,.band.t .c3{gap:10px!important}.band.t .flags{gap:10px}}
@@ -301,14 +301,14 @@ const CLIPS = [
 const HLSM = {"botanique":{"d":[10.01,10.01,10.01,7.591422]},"adrianna-trailer":{"d":[10,10,10,10,10,10,10,4.0]},"zellner-scenes":{"d":[10,10,10,10,10,10,4.958333]},"adrianna-1":{"d":[10.0,0.416667]},"adrianna-2":{"d":[10.0,10.0,5.0]},"adrianna-3":{"d":[10.0,10.0,10.0,10.0,10.0,10.0,8.166667]},"bebe-ano-cavalo":{"d":[10.01,10.01,10.01,9.976633,10.01,7.440767]},"bebe-teaser":{"d":[10.01,10.01,10.01,4.838167]},"dorinana":{"d":[10.01,10.01,10.01,10.01,9.968289,10.01,10.01,10.01,9.9683,10.01,10.01,10.01,9.968289,10.01,10.01,10.01,9.176444]},"patricia-design":{"d":[10.01,10.01,10.01,10.01,9.968289,10.01,10.01,10.01,9.9683,10.01,1.793578]},"patricia":{"d":[10.01,10.01,10.01,10.01,9.968289,10.01,10.01,8.6736]},"ultima-roupa":{"d":[10.01,10.01,10.01,10.01,9.968289,10.01,10.01,10.01,9.9683,10.01,10.01,10.01,9.968289,10.01,10.01,10.01,5.839556]},"zellner":{"d":[10.0,10.0,10.0,10.0,10.0,10.0,10.0,10.0,8.0]}};
 
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const img = n => 'media/' + n + '.jpg?v=2612152216', vid = n => 'media/' + n + '.mp4?v=2612152216';
+const img = n => 'media/' + n + '.jpg?v=2612152250', vid = n => 'media/' + n + '.mp4?v=2612152250';
 const pad = n => String(n).padStart(2, '0');
 const arn = a => { const [w, h] = a.split('/').map(Number); return (w / h).toFixed(4); };
 
 /* ---------- player HLS ---------- */
 function m3u(key) {
   const m = HLSM[key];
-  const seg = i => new URL(m.s ? '/_blob/' + m.s[i] : 'hls/' + key + '/s' + String(i).padStart(3, '0') + '.mp4?v=2612152216', document.baseURI).href;
+  const seg = i => new URL(m.s ? '/_blob/' + m.s[i] : 'hls/' + key + '/s' + String(i).padStart(3, '0') + '.mp4?v=2612152250', document.baseURI).href;
   let t = '#EXTM3U\n#EXT-X-VERSION:3\n#EXT-X-PLAYLIST-TYPE:VOD\n#EXT-X-TARGETDURATION:' + Math.ceil(Math.max(...m.d)) + '\n#EXT-X-MEDIA-SEQUENCE:0\n';
   m.d.forEach((d, i) => { t += '#EXTINF:' + d.toFixed(5) + ',\n' + seg(i) + '\n'; });
   return t + '#EXT-X-ENDLIST\n';
@@ -457,16 +457,17 @@ const yr = p => ((p.d || '').match(/\d{4}/g) || []).join(LANG === 'pt' ? ' a ' :
 let soundOn = false;
 const PAL = {"adrianna": ["#101614", "#394d56", "#657b89", "#798e9b", "#8597a3", "#8799a5", "#9cafb6"], "bebe": ["#604f41", "#a8ac97", "#b0b19b", "#b3b6a1", "#b7baa4", "#bfc0aa", "#cacab1"], "botanique": ["#161514", "#26221f", "#412a25", "#464c45", "#8c5b5c", "#9b9582", "#ceccb0"], "dorinana": ["#0a090c", "#130b0d", "#191112", "#1d0d0e", "#2d1310", "#321c16", "#6b3f24"], "patricia-andrade": ["#121011", "#2b1912", "#401d10", "#463326", "#5f381d", "#664f39", "#8c7656"], "patricia-design": ["#0f1419", "#14171b", "#1d1b1e", "#1f272b", "#352d2c", "#42413b", "#6c6f61"], "poptalism": ["#533657", "#4b79a7", "#978181", "#96a8c1", "#b5c8d9", "#d6cfd0", "#e1e6e8"], "ultima-roupa": ["#030e0e", "#040e0e", "#050a0d", "#051310", "#071c13", "#092d1a", "#175a2c"], "zellner": ["#040402", "#0e0604", "#131906", "#270a02", "#3b1b04", "#3b330c", "#75641e"]};
 
+const TWR = {botanique: 746 / 240, zellner: 515 / 240, adrianna: 828 / 240};
 const TCARD = {zellner: 1, botanique: 1, adrianna: 1};
-const TCD = {zellner: [1184, 1559], botanique: [1200, 1055], adrianna: [1240, 1117]};
+const TCD = {zellner: [1184, 1559], botanique: [1200, 1055], adrianna: [1240, 1110]};
 
 const PSIUW = ['bebe','maglore','dorinana','ultima-roupa','patricia-andrade','patricia-design'];
 // drawings around the home video, never over it: [file, place, height in vh, horizontal anchor]
 // place: tl/tr above the video, bl/br below it, r beside it under the title, lt/lb left of it above/below the name
 const ICONS = {
- zellner: [['z-dog','tr',27,.32],['z-palms','bl',31,.58],['z-parrot','tl',21,.62]],
- botanique: [['b-flower','r',42,0],['b-angel','tl',27,.62],['b-face','bl',17,.66]],
- adrianna: [['a-yamato','r',42,0],['a-mecha','rt',26,0],['a-mecha2','lb',30,0]]
+ zellner: [['z-dog','tr',36,.32],['z-palms','bl',42,.58],['z-parrot','tl',28,.62]],
+ botanique: [['b-flower','r',57,0],['b-angel','tl',36,.62],['b-face','bl',23,.66]],
+ adrianna: [['a-yamato','r',57,0],['a-mecha','rt',35,0],['a-mecha2','lb',40,0]]
 };
 let ICP = null;
 let SH = innerHeight, SW = innerWidth;
@@ -491,7 +492,7 @@ function mobZone(i, r) {
 function placeMob(el, i, r) {
   const z = mobZone(i, r), ar = el.naturalWidth / el.naturalHeight || 1;
   let w = z.x1 - z.x0, h = z.y1 - z.y0; if (w / h > ar) w = h * ar; else h = w / ar;
-  if (h < 64 || w < 64) { el.style.display = 'none'; return; }
+  if (h < 84 || w < 84) { el.style.display = 'none'; return; }
   const x = z.ax ? z.x1 - w : z.x0, y = z.ay ? z.y1 - h : z.y0;
   el.style.cssText = `left:${Math.round(x)}px;top:${Math.round(y)}px;height:${Math.round(h)}px`;
 }
@@ -600,7 +601,7 @@ function showClip(i, first) {
   setTimeout(() => {
     if (!first) { back.classList.add('on'); front.classList.remove('on'); const o = front; front = back; back = o; setTimeout(() => o.pause(), 1900); } else front.classList.add('on');
     const v45 = c.asp > .7 && c.asp < 1, vt = c.asp <= .7; $('screen').classList.toggle('vert', vt); $('screen').classList.toggle('v45', v45); document.body.classList.toggle('vclip', vt); document.body.classList.toggle('v45', v45);
-    const tw = !!TCARD[p.id]; $('hr').classList.toggle('tw', tw); if (tw) { $('ht').innerHTML = `<img class="hw" src="img/tw-${p.id}.png?v=2612152215" alt="${esc(p.t)}">`; $('ht').firstChild.onload = relayout; } else $('ht').textContent = p.a; $('hs').textContent = tw || p.a === p.t ? '' : p.t; setTimeout(relayout, 60);
+    const tw = !!TCARD[p.id]; $('hr').classList.toggle('tw', tw); if (tw) { $('ht').innerHTML = `<img class="hw" style="--hr:${TWR[p.id]}" src="img/tw-${p.id}.png?v=2612152250" alt="${esc(p.t)}">`; $('ht').firstChild.onload = relayout; } else $('ht').textContent = p.a; $('hs').textContent = tw || p.a === p.t ? '' : p.t; setTimeout(relayout, 60);
     $('bl').textContent = [kind(p), yr(p)].filter(Boolean).join(', ');
     $('bc').textContent = (p.r || '');
     ['hr','bl','bc'].forEach(id => $(id).classList.remove('out'));
@@ -657,7 +658,7 @@ function detail(p) {
   const stl = STILLS[p.id] ? `<div class="stills">${STILLS[p.id].map(n => `<img loading="lazy" src="media/st/${p.id}-${n}.jpg" alt="">`).join('')}</div>` : '';
   const credH = `<div class="cred">${cr(/\d/.test(p.d || '') ? u('date') : u('credit'), esc(p.d || ''))}${cr(u('ctx'), esc(ctx))}${cr(u('orig'), p.o && p.o !== p.t ? esc(p.o) : '')}${parts ? cr(u('parts'), parts) : ''}${cr(u('role'), esc(p.r || ''))}${cr(u('credits'), esc(p.c || ''))}${cr(u('links'), more)}</div>`;
   if (TCARD[p.id]) {
-    $('detail').innerHTML = `<div class="fwrap" style="--ar:${p.ar};--arn:${arn(p.ar)}">${media}<div class="fcard"><img class="tcard" src="img/tc-${p.id}.png?v=2612152216" width="${TCD[p.id][0]}" height="${TCD[p.id][1]}" style="--tar:${TCD[p.id][0]}/${TCD[p.id][1]}" alt="${esc(p.t)}"><h1 class="vh">${esc(p.t)}</h1></div><div class="fsyn"><div class="ds">${esc(sub)}</div><div class="syn">${p.x.map(t => `<p>${esc(t)}</p>`).join('')}</div></div>${credH}</div>${stl}`;
+    $('detail').innerHTML = `<div class="fwrap" style="--ar:${p.ar};--arn:${arn(p.ar)}">${media}<div class="fcard"><img class="tcard" src="img/tc-${p.id}.png?v=2612152250" width="${TCD[p.id][0]}" height="${TCD[p.id][1]}" style="--tar:${TCD[p.id][0]}/${TCD[p.id][1]}" alt="${esc(p.t)}"><h1 class="vh">${esc(p.t)}</h1></div><div class="fsyn"><div class="ds">${esc(sub)}</div><div class="syn">${p.x.map(t => `<p>${esc(t)}</p>`).join('')}</div></div>${credH}</div>${stl}`;
   } else
   $('detail').innerHTML = `<div class="dwrap">${media}<div class="dinfo">${PSIUW.includes(p.id) ? `<div class="psiu dpsiu"><span>${u('agency')}</span><img src="img/ic/psiu-logo.png" alt="PSIU"></div>` : ''}
     <h1 class="dt">${esc(p.t)}</h1><div class="ds">${esc(sub)}</div>
